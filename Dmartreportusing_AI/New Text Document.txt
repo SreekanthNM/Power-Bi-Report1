@@ -1,0 +1,154 @@
+craft good prompt including  example for every requirement listed belowe
+i am using postgress server and i want create a Dmart data set using which i will ultimately  be creating a power bi report using postgress  server as data source 
+make sure data that you crated has above 10000 records and it has also some data cleaning issue so that i can learn data cleaning using power query editter 
+also the dataset should be that i will be able represent the 10 KPIs on 2 page power bi report (5KPi for each page)
+suggest those 10 kips along with charts recommendation and write dax functions which will be required to create KPLs and represent insights throught visuals
+
+
+
+Dataset Generation Prompt
+Objective:
+Generate a synthetic DMart sales transaction dataset in PostgreSQL for Power BI analysis, containing over 10,000 records, intentional data quality issues for learning data cleaning, and comprehensive structure to support 10 KPIs split across two Power BI report pages.
+
+1. Dataset Structure Example
+Prompt:
+Create a table named sales_transactions with columns:
+
+TransactionID (integer, primary key)
+
+Date (date)
+
+StoreID (integer)
+
+StoreLocation (text)
+
+ProductID (integer)
+
+ProductCategory (text — e.g., Grocery, Electronics, Clothing)
+
+UnitPrice (numeric)
+
+Quantity (integer)
+
+Discount (numeric)
+
+PaymentMethod (text — e.g., Cash, card, UPI)
+
+CustomerID (integer)
+
+CustomerType (text — e.g., Regular, Member, Premium)
+
+EmployeeID (integer)
+
+Example Row:
+
+TransactionID	Date	StoreID	StoreLocation	ProductID	ProductCategory	UnitPrice	Quantity	Discount	PaymentMethod	CustomerID	CustomerType	EmployeeID
+10001	2025-06-01	43	Mumbai	881	Electronics	3800	2	200	cash	9908	Member	302
+2. Data Cleaning Issues Example
+Prompt:
+Inject typical data quality problems:
+
+NULLs in UnitPrice, Quantity, or PaymentMethod in some rows
+
+Duplicates in TransactionID and CustomerID occur randomly (e.g., 1% of rows)
+
+Negative or zero values in UnitPrice and Quantity (as outliers)
+
+Misspellings/inconsistencies in PaymentMethod (e.g., “CAsh”, “CASH”, “card”, “crd”)
+
+UnitPrice as string with extra character (e.g., “₹3800”)
+
+Numbers with wrong datatype/format (Quantity as text: “ten”)
+
+Dates outside expected range or clearly misformatted
+
+Example Row (with issues):
+
+TransactionID	Date	StoreID	StoreLocation	ProductID	ProductCategory	UnitPrice	Quantity	Discount	PaymentMethod	CustomerID	CustomerType	EmployeeID
+10007	2025/17/99	19	Pune	317	Grocery	₹0	NULL	50	caRd	9908	Premium	NULL
+3. 10 KPIs & Chart Type Example
+Prompt:
+Suggest 10 KPIs (split 5 per page) with chart recommendations:
+
+KPI	Suggested Chart
+Total Sales	Card, Line Chart
+Average Transaction Value	Card, Column Chart
+Total Customers	Card
+Daily Sales Trend	Line Chart
+Average Discount Given	Gauge Chart
+Top 5 Selling Products	Bar Chart
+Sales by Store	Clustered Column Chart
+Sales by Payment Method	Pie Chart
+Total Transactions	Card
+% of Transactions with Issues	Bar/Column Chart
+4. DAX Formulas Example
+Prompt:
+For each KPI, provide sample DAX for calculation in Power BI:
+
+Total Sales
+TotalSales = SUM(sales_transactions[UnitPrice] * sales_transactions[Quantity])
+
+Average Transaction Value
+AvgTransactionValue = DIVIDE(SUM(sales_transactions[UnitPrice] * sales_transactions[Quantity]), COUNT(sales_transactions[TransactionID]))
+
+Total Customers
+TotalCustomerCount = DISTINCTCOUNT(sales_transactions[CustomerID])
+
+Daily Sales Trend
+SalesByDate = SUM(sales_transactions[UnitPrice] * sales_transactions[Quantity])
+
+Average Discount Given
+AvgDiscount = AVERAGE(sales_transactions[Discount])
+
+Top 5 Selling Products
+TopProducts = TOPN(5, SUMMARIZE(sales_transactions, sales_transactions[ProductID], "TotalSales", SUM(sales_transactions[UnitPrice]*sales_transactions[Quantity])), [TotalSales], DESC)
+
+Sales by Store
+StoreSales = SUM(sales_transactions[UnitPrice] * sales_transactions[Quantity])
+
+Sales by Payment Method
+PaymentMethodSales = SUM(sales_transactions[UnitPrice] * sales_transactions[Quantity])
+
+Total Transactions
+TransactionCount = COUNTROWS(sales_transactions)
+
+% of Transactions with Issues
+
+text
+IssueFlag = IF(ISBLANK(sales_transactions[Quantity]) || sales_transactions[UnitPrice]<=0, 1, 0)
+IssueRate = DIVIDE(SUM(sales_transactions[IssueFlag]), COUNTROWS(sales_transactions))
+5. Example Full Prompt
+“Generate a PostgreSQL table sales_transactions with more than 10,000 rows. Inject deliberate data cleaning problems such as NULLs, duplicates, misformatted text, negative and zero values, and inconsistent categorical entries. Structure data so it supports calculation of 10 key KPIs for Power BI, where each KPI is visualizable via a relevant chart. Include sample DAX code for each KPI measure.”
+
+Each example illustrates how to specify your dataset requirements for realistic scenario-building and report creation in Power BI, using PostgreSQL as your backend.
+
+
+
+
+
+write query to that will first of all  help created required tables and then write query that will insert date in to tables
+
+
+
+in this datset date column not consistence write a query that will bring date in all records to mm/dd/yyyy
+
+
+take the reference above code and suggest KPIs that can be created using columns mensined above code and also suggest chart also dax measures wherever required
+
+also note that we want create 2 page report 
+
+
+
+Explanation of Visual Choices:
+Bar Chart for Top 5 Products: Easy comparison of product sales, highlighting highest revenue contributors.
+
+Clustered Column for Sales by Store: Compares store revenue side by side, enables spotting regional strengths or weaknesses.
+
+Pie Chart for Payment Methods: Ideal for showing how payment choices split overall sales, simple and intuitive.
+
+Card for Total Transactions: Quick key figure showing volume, fits well alongside other cards.
+
+Clustered Column/Bar Chart for % of Transactions with Issues: Highlights data quality concerns, crucial for transparency and operational improvements.
+
+
+

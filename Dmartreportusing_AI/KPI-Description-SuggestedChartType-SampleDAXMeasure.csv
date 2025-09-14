@@ -1,0 +1,6 @@
+KPI,Description,Suggested Chart Type,Sample DAX Measure
+Top 5 Selling Products,Shows the top 5 products by total sales value. Helps identify best performing items.,Bar Chart,"Top5Products = TOPN(5, SUMMARIZE(sales_transactions, sales_transactions[ProductID], ""TotalSales"", SUMX(sales_transactions, VALUE(sales_transactions[UnitPrice]) * VALUE(sales_transactions[Quantity]))), [TotalSales], DESC)"
+Sales by Store,Aggregates total sales by each store location to analyze regional performance.,Clustered Column Chart,"StoreSales = SUMX(sales_transactions, VALUE(sales_transactions[UnitPrice]) * VALUE(sales_transactions[Quantity]))"
+Sales by Payment Method,"Visualizes sales distribution across different payment methods, indicating customer preference and payment trends.",Pie Chart,"PaymentMethodSales = SUMX(sales_transactions, VALUE(sales_transactions[UnitPrice]) * VALUE(sales_transactions[Quantity]))"
+Total Transactions,"Counts total number of sales transactions, offering insight into sales volume and activity.",Card,TotalTransactions = COUNTROWS(sales_transactions)
+% of Transactions with Issues,"Displays the percentage of sales records with data quality problems (negative/zero prices or quantity, nulls, or invalid text entries). Important for data cleaning monitoring.",Clustered Column or Bar Chart,```IssueFlag = IF( ISBLANK(sales_transactions[Quantity])

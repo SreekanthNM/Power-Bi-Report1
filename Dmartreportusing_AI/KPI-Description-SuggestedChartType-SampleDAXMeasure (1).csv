@@ -1,0 +1,6 @@
+"KPI","Description","Suggested Chart Type","Sample DAX Measure"
+"Total Sales","Sum of (UnitPrice * Quantity)","Card, Line Chart","TotalSales = SUMX(sales_transactions, VALUE(sales_transactions[UnitPrice]) * VALUE(sales_transactions[Quantity]))"
+"Average Transaction Value","Average value per transaction","Card, Column Chart","AvgTransactionValue = DIVIDE([TotalSales], COUNT(sales_transactions[TransactionID]))"
+"Total Customers","Number of unique customers","Card","TotalCustomers = DISTINCTCOUNT(sales_transactions[CustomerID])"
+"Daily Sales Trend","Sales aggregated by Date","Line Chart","SalesByDate = SUMX(sales_transactions, VALUE(sales_transactions[UnitPrice]) * VALUE(sales_transactions[Quantity]))"
+"Average Discount Given","Average discount applied per sale","Gauge Chart","AvgDiscount = AVERAGE(sales_transactions[Discount])"

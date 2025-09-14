@@ -1,0 +1,7 @@
+{
+  "name": "Dmart Theme",
+  "dataColors": ["#007A33", "#A8D08D", "#002B5C", "#28A745", "#D9534F", "#333333"],
+  "background": "#F2F2F2",
+  "foreground": "#333333",
+  "tableAccent": "#007A33"
+}
